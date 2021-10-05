@@ -1,4 +1,11 @@
 ### Welcome to the Progressive wiki!
 
-Progressive is a simple game library, which lets you to create interactive fiction games such as novels, text quests and much more!
-<br>Progressive gives you an abstraction level to let you create any implementation you need. It also has ready-made implementation for interactive fiction games. And there will be much more soon!
+Progressive is a simple game framework, which lets you to create real-time or interactive fiction games such as novels, text quests and much more!
+<br>Progressive gives you a structure and ready-made components to create games easily
+<br>All features:
+* IoC/DI container for auto dependency injections, packages scanning and synchronized work of all components
+* Predefined way to game development: create game objects and attach some scripts to them
+* State management allows you to subscribe to game state changes
+* Global publisher - the way your components can `talk` with each other
+* Component creator will help you to create some components with just one method call
+* Many useful annotations to reduce boilerplate code
