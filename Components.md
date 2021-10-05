@@ -1,7 +1,7 @@
 Here you can find framework components explanation
 
 # Game 
-Game is a IoC container which stores all of your game objects. Game has some settings you can change:
+Game is an IoC container which stores all of your game objects. Game has some settings you can change:
 * Frame time
     * Interval in ms with which Game will send `update` message to `GlobalPublisher`. Be careful, it's an ideal frame time. In real this time will vary in some limits. For example if you set frame time to 16 ms, in work it will vary from 14 to 20. Your game scripts will also affect this time if they have some complicated logic. So the first rule: do not put complicated logic in update method! It should be used to update just some parameters of game scripts, character movement for example
 * Static
@@ -44,7 +44,7 @@ game.start();
 ````
 
 
-# DIContainer
+# Dependency injection container
 DI container is a magic thing that can create objects called "beans" from classes or methods. Created beans will be stored in DI container and you can get them any time by their name or class. You can also use annotations to auto inject beans in some fields or methods when you create some other object, doesn't matter is they are beans or just regular classes.
 
 <br>Methods:
