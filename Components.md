@@ -73,6 +73,17 @@ public class BasicConfiguration extends AbstractConfiguration {
 
 }
 ````
+To load this configuration into DI container use `loadConfiguration`
+````java
+BasicDIContainer.getInstance().loadConfiguration(BasicConfiguration.class);
+````
+Sometimes DI container can't scan packages for classes you point to with `@ComponentScan`. Then you can use your own `PackageLoader`:
+````java
+//PackageLoader gives you name of package and awaits you to return Set<Class> - set of classes to load as beans or configurations
+BasicDIContainer.getInstance().loadConfiguration(BasicConfiguration.class, (name) -> { 
+    return new HashSet<>();
+});
+````
 You can create beans from classes and methods with `@GameBean`. This annotation has some properties you need to know about:
 * <p>name - specifies bean name. If not specified, then bean will get method or class name in lower case</p>
 * <p>policy - bean creation policy. Default singleton - create once and always reuse it, object - create bean only on getBean call
