@@ -25,6 +25,8 @@ Game is an IoC container which stores all of your game objects. Game has some se
 * stop()
     * Stops a game
 
+![Progressive lifecycle](https://www.dropbox.com/s/z2iqk8ir3j4z8r7/Progressive_lifecycle.png)
+
 <br>Example of game creation:
 
 ````java
