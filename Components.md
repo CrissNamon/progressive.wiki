@@ -24,9 +24,9 @@ Game is an IoC container which stores all of your game objects. Game has some se
     * delta is a time passed since last update in ms. You should make some important things, such as movement, to rely on this time
 * stop()
     * Stops a game
-
-![Progressive lifecycle](https://www.dropbox.com/s/z2iqk8ir3j4z8r7/Progressive_lifecycle.png)
-
+<p align="center">
+<img src="https://github.com/CrissNamon/progressive/blob/main/Progressive%20lifecycle.png">
+</p>
 <br>Example of game creation:
 
 ````java
