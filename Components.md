@@ -1,6 +1,6 @@
 Here you can find framework components explanation
 
-## Game 
+## Game IoC
 Game is an IoC container which stores all of your game objects and provides their synchronized work. 
 ___
 #### Game settings
@@ -53,7 +53,7 @@ game.start();
 ````
 
 
-## Dependency injection container
+## Dependency injection
 DI container is a magic thing that can create objects called "beans" from classes or methods. Created beans will be stored in DI container and you can get them any time by their name or class. You can also use annotations to auto inject beans in some fields or methods when you create some other object, doesn't matter is they are beans or just regular classes.
 ___
 #### DI container methods
