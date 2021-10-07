@@ -29,6 +29,7 @@ ___
 <p align="center">
 <img src="https://github.com/CrissNamon/progressive/blob/main/Progressive%20lifecycle.png">
 </p>
+
 #### Example of game creation
 
 ````java
