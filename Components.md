@@ -157,3 +157,6 @@ BasicObjectCaster basicObjectCaster = BasicDIContainer.getInstance().getBean("ob
 GameItem gameItem = BasicDIContainer.getInstance().getBean(GameItem.class);
 ````
 If bean doesn't exists then `getBean` will throw RuntimeException. If you want to catch exceptions use tryGetBean instead
+
+## Proxy classes and objects
+___
