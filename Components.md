@@ -3,7 +3,7 @@ Here you can find framework components explanation
 ## Game IoC
 Game is an IoC container which stores all of your game objects and provides their synchronized work. 
 ___
-#### Game settings
+### Game settings
 * Frame time
     * Interval in ms with which Game will send `update` message to `GlobalPublisher`. Be careful, it's an ideal frame time. In real this time will vary in some limits. For example if you set frame time to 16 ms, in work it will vary from 14 to 20. Your game scripts will also affect this time if they have some complicated logic. So the first rule: do not put complicated logic in update method! It should be used to update just some parameters of game scripts, character movement for example
 * Static
@@ -14,7 +14,7 @@ ___
 * GameObjectClass
     * Class that will be used to create game objects. Can be set only ones
 ___
-#### Game methods
+### Game methods
 * addGameObject()
     * Creates new empty `GameObject` and returns it
 * removeGameObjects(GameObject o)
@@ -30,7 +30,7 @@ ___
 <img src="https://github.com/CrissNamon/progressive/blob/main/Progressive%20lifecycle.png">
 </p>
 
-#### Example of game creation
+### Example of game creation
 
 ````java
 //Get game instance
@@ -56,7 +56,7 @@ game.start();
 ## Dependency injection
 DI container is a magic thing that can create objects called "beans" from classes or methods. Created beans will be stored in DI container and you can get them any time by their name or class. You can also use annotations to auto inject beans in some fields or methods when you create some other object, doesn't matter is they are beans or just regular classes.
 ___
-#### DI container methods
+### DI container methods
 * getBean(String name, Class class)
     * Gets bean by it's name and class or throws RuntimeException if bean doesn't exists
 * getBean(Class class)
@@ -71,7 +71,7 @@ ___
 * static create(Class, Object... args)
    * Creates new instance of Class with given args and makes auto injection
 
-#### Examples of DI usage
+### Examples of DI usage
 Start using DI container with creating configuration class:
 ````java
 //Configuration class must extends AbstractConfiguration
@@ -90,7 +90,7 @@ BasicDIContainer.getInstance().loadConfiguration(BasicConfiguration.class, (name
     return new HashSet<>();
 });
 ````
-#### Game beans
+### Game beans
 You can create beans from classes and methods with `@GameBean`. This annotation has some properties you need to know about:
 * <p>name - specifies bean name. If not specified, then bean will get method or class name in lower case</p>
 * <p>policy - bean creation policy. Default singleton - create once and always reuse it, object - create bean only on getBean call
@@ -98,13 +98,13 @@ You can create beans from classes and methods with `@GameBean`. This annotation 
 * <p>strict - specifies if DI container should try to search for bean with any name or create it from args type or throw a RuntimeException otherwise</p>
 * <p>order - specifies order in which annotated methods will be executed</p>
 
-#### Bean creating strategy from methods
+### Bean creating strategy from methods
 <p>Sort methods in class by parameters count, then tries to search existed beans to inject in parameters or tries to create them if strict = false.</p>
 
 #### Bean creating strategy from classes
 <p>Tries to create new instance of class. If constructor has parameters then tries to search for existing beans or tries to create them if strict = false</p>
 
-#### Beans examples
+### Beans examples
 
 
 ````java
