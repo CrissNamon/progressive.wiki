@@ -98,7 +98,9 @@ You can create beans from classes and methods with `@GameBean`. This annotation 
 * <p>strict - specifies if DI container should try to search for bean with any name or create it from args type or throw a RuntimeException otherwise</p>
 * <p>order - specifies order in which annotated methods will be executed</p>
 
-### Bean creating strategy from methods
+### Bean creation strategy
+
+#### Bean creating strategy from methods
 <p>Sort methods in class by parameters count, then tries to search existed beans to inject in parameters or tries to create them if strict = false.</p>
 
 #### Bean creating strategy from classes
