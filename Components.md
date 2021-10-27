@@ -158,5 +158,20 @@ GameItem gameItem = BasicDIContainer.getInstance().getBean(GameItem.class);
 ````
 If bean doesn't exists then `getBean` will throw RuntimeException. If you want to catch exceptions use tryGetBean instead
 
+## StateManager
+___
+
+## GameObject
+___
+
+## GameScript
+___
+
+## Publisher
+___
+
 ## Proxy classes and objects
+___
+
+## GameLogger
 ___
