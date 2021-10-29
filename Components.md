@@ -1,6 +1,11 @@
 Here you can find framework components explanation
 
-## [`GameInitializer`](https://github.com/CrissNamon/progressive/blob/main/src/main/java/ru/danilarassokhin/progressive/basic/GameInitializer.java)
+## GameInitializer 
+[`GameInitializer`](https://github.com/CrissNamon/progressive/blob/main/src/main/java/ru/danilarassokhin/progressive/basic/GameInitializer.java)
+initiates core components of framework such as Game IoC and DI
+___
+- static init(String[] args)
+    * Gets command line args and initiates [`BasicGame`](https://github.com/CrissNamon/progressive/blob/main/src/main/java/ru/danilarassokhin/progressive/basic/BasicGame.java) and [`BasicDIContainer`](https://github.com/CrissNamon/progressive/blob/main/src/main/java/ru/danilarassokhin/progressive/basic/BasicDIContainer.java)
 
 ## Game IoC
 Game is an IoC container which stores all of your game objects and provides their synchronized work. 
