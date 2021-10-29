@@ -6,6 +6,18 @@ initiates core components of framework such as Game IoC and DI
 ___
 - static init(String[] args)
     * Gets command line args and initiates [`BasicGame`](https://github.com/CrissNamon/progressive/blob/main/src/main/java/ru/danilarassokhin/progressive/basic/BasicGame.java) and [`BasicDIContainer`](https://github.com/CrissNamon/progressive/blob/main/src/main/java/ru/danilarassokhin/progressive/basic/BasicDIContainer.java)
+#### Usage
+````java
+import ru.danilarassokhin.progressive.basic.GameInitializer;
+
+public class Main {
+
+    public static void main(String[] args) {
+        //Initiate game components such as DI container and Game
+        GameInitializer.init(args);
+    }
+}
+````
 
 ## Game IoC
 Game is an IoC container which stores all of your game objects and provides their synchronized work. 
