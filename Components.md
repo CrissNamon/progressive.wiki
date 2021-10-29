@@ -6,7 +6,7 @@ initiates core components of framework such as Game IoC and DI
 ___
 - static init(String[] args)
     * Gets command line args and initiates [`BasicGame`](https://github.com/CrissNamon/progressive/blob/main/src/main/java/ru/danilarassokhin/progressive/basic/BasicGame.java) and [`BasicDIContainer`](https://github.com/CrissNamon/progressive/blob/main/src/main/java/ru/danilarassokhin/progressive/basic/BasicDIContainer.java)
-#### Usage
+### Usage
 ````java
 import ru.danilarassokhin.progressive.basic.GameInitializer;
 
