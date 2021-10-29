@@ -1,5 +1,7 @@
 Here you can find framework components explanation
 
+## [`GameInitializer`](https://github.com/CrissNamon/progressive/blob/main/src/main/java/ru/danilarassokhin/progressive/basic/GameInitializer.java)
+
 ## Game IoC
 Game is an IoC container which stores all of your game objects and provides their synchronized work. 
 ___
