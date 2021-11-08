@@ -1,4 +1,4 @@
-Here you can find framework components explanation
+Here you can find framework components explanation for version 0.1.3
 
 ## GameInitializer 
 [`GameInitializer`](https://github.com/CrissNamon/progressive/blob/main/src/main/java/ru/danilarassokhin/progressive/basic/GameInitializer.java)
