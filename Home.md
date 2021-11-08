@@ -1,4 +1,4 @@
-### Welcome to the Progressive wiki! <img width='40px' height='40px' src='https://github.com/CrissNamon/progressive/raw/0.2.0/progressive-logo.png'>
+### Welcome to the Progressive wiki!
 
 Progressive is a simple game framework, which lets you to create real-time or interactive fiction games such as novels, text quests and much more!
 <br>Progressive gives you a structure and ready-made components to create games easily
