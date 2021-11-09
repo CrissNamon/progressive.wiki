@@ -124,10 +124,10 @@ You can create beans from classes and methods with `@GameBean`. This annotation 
 ### Bean creation strategy
 
 #### Bean creating strategy from methods
-<p>Sort methods in class by parameters count, then sorts method by order() in [`@GameBean`] then tries to search existed beans to inject in parameters. Configuration classes are bean providers. DIContainer loads them unordered, so methods in configuration class shouldn't rely on methods from other configuration classes or game bean classes.</p>
+<p>Sort methods in class by parameters count, then sorts method by order() in `@GameBean` then tries to search existed beans to inject in parameters. Configuration classes are bean providers. DIContainer loads them unordered, so methods in configuration class shouldn't rely on methods from other configuration classes or game bean classes.</p>
 
 #### Bean creating strategy from classes
-<p>Tries to create new instance of class. If class has a constructor annotated with [`@Autofill`] has parameters then tries to search for existing beans </p>
+<p>Tries to create new instance of class. If class has a constructor annotated with `@Autofill` has parameters then tries to search for existing beans </p>
 
 ### Beans examples
 
