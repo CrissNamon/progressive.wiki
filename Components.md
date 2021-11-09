@@ -32,8 +32,8 @@ ___
 * Static
     * If true, then game won't automatically send `update` message, but you do
 * Frame time type
-    * SEQUENCE means that subscribers in `GlobalPublisher` will receive messages in order they were subscribed one by other
-    * PARALLEL means that parallel stream will be used to send messages to subscribers without order guarantee
+    * SEQUENCE means All scripts will be notified in sequence they were subscribed
+    * PARALLEL means GlobalPublisher will try to notify scripts using parallel unordered streams
 * GameObjectClass
     * Class that will be used to create game objects. Can be set only ones
 ___
@@ -93,6 +93,8 @@ ___
     * Loads configuration class
     * Configuration class must be annotated as `@Configuration`
     * Configuration class may contain annotations `@ComponentScan(String[])` to provide packages with GameBean classes, `@Components(Class[])` to provide specific GameBean classes and methods annotated as GameBean
+* loadBean(Class)
+    * Loads class annotated as `@GameBean` into DI container
 
 ### Examples of DI usage
 Start using DI container with creating configuration class:
@@ -129,8 +131,7 @@ You can create beans from classes and methods with `@GameBean`. This annotation 
 #### Bean creating strategy from classes
 <p>Tries to create new instance of class. If class has a constructor annotated with `@Autofill` has parameters then tries to search for existing beans </p>
 
-### Beans examples
-
+### Bean examples
 
 ````java
 //Configuration class must be annotated as @Configuration
@@ -200,6 +201,69 @@ GameComponent simpleGameItem = diContainer.getBean("simpleGameItem", GameCompone
 If bean doesn't exists then `getBean` will throw BeanNotFoundException.
 
 ### Auto injection of beans
+Beans from DI container can be injected in class fields, constructor and method parameters. There two ways to inject beans:
+* implicit, while other bean creation
+* explicit, through `BasicComponentCreator`
+
+Both ways have a common part. Element must be annotated with `@Autofill`
+````java
+public interface MyService {}
+
+@GameBean(name = "MyServiceA")
+public class MyServiceA implements MyService {}
+
+@GameBean(name = "MyServiceB")
+public class MyServiceB implements MyService {}
+
+public class MyClass {
+    //Will inject bean of type MyService with name myservice
+    @Autofill
+    private MyService myService;
+    
+    //Will inject beans of type MyClassC, MyClassD into constructor parameters
+    @Autofill
+    public MyClass(MyService myServiceA, MyServiceB myServiceB) {}
+}
+````
+In example above beans will be injected into class field and constructor parameters. But in example above `BeanConflictException` will be thrown. That is because field and constructor of class `MyClass` requires parameter of type MyService, but there are more than one bean of type MyService exist: `MyServiceA` and `MyServiceB`. In such a situation you need to specify name of bean you want to inject with `@Qualifier` annotation. So, `MyClass` above should be changed to:
+````java
+public class MyClass {
+    //Will inject bean of type MyService with name MyServiceA
+    @Autofill
+    @Qualifier("MyServiceA")
+    private MyService myService;
+    
+    //Will inject beans of type MyService with name MyServiceA, MyServiceB into constructor parameters
+    @Autofill
+    public MyClass(@Qualifier("MyServiceA") MyService myServiceA, MyServiceB myServiceB) {}
+}
+````
+
+Now you have two ways to create object and inject beans into it
+#### GameBean way
+Make MyClass game bean and put it into DI container:
+````java
+@GameBean
+public class MyClass {
+    //Will inject bean of type MyService with name MyServiceA
+    @Autofill
+    @Qualifier("MyServiceA")
+    private MyService myService;
+    
+    //Will inject beans of type MyService with name MyServiceA, MyServiceB into constructor parameters
+    @Autofill
+    public MyClass(@Qualifier("MyServiceA") MyService myServiceA, MyServiceB myServiceB) {}
+}
+
+//Load bean into container
+diContainer.loadBean(MyClass.class);
+````
+
+#### BasicComponentCreator way
+Use `BasicComponentCreator` to create object of any class:
+````java
+MyClass myClassObj = BasicComponentCreator.create(MyClass.class);
+````
 
 ## StateManager
 ___
