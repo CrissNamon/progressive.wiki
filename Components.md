@@ -5,15 +5,14 @@ Here you can find framework components explanation for version 0.1.3
 initiates core components of framework such as Game IoC and DI
 ___
 - static init(boolean autoScan)
-    * initiates [`BasicGame`], [`BasicDIContainer`] 
-    * if autoScan is true, then tells [`BasicDIContainer`] to scan all available packages for configuration and game beans
+    * initiates `BasicGame`, `BasicDIContainer`
+    * if autoScan is true, then tells `BasicDIContainer` to scan all available packages for configuration and game beans
 - static init(PackageScanner, PackageLoader, autoScan)
-    * same as previous, but scans packages with custom [`PackageScanner`] and [`PackageLoader`]
+    * same as previous, but scans packages with custom `PackageScanner` and `PackageLoader`
 
 ### Usage
 ````java
 import ru.danilarassokhin.progressive.basic.GameInitializer;
-
 public class Main {
     public static void main(String[] args) {
         GameInitializer.init(true);
@@ -73,7 +72,6 @@ EchoSystem myObjEchoSystem = myObj.getGameScript(EchoSystem.class);
 game.start();
 ````
 
-
 ## Dependency injection
 DI container is a magic thing that can create objects called "beans" from classes or methods. Created beans will be stored in DI container and you can get them any time by their name or class. You can also use annotations to auto inject beans in some fields or methods when you create some other object, doesn't matter is they are beans or just regular classes.
 ___
@@ -90,8 +88,8 @@ ___
     * Searches for bean of given class and returns Optional
 * loadConfiguration(Class)
     * Loads configuration class
-    * Configuration class must be annotated as [`@Configuration`]
-    * Configuration class may contain annotations [`@ComponentScan(String[])`] to provide packages with GameBean classes, [`@Components(Class[])`] to provide specific GameBean classes and methods annotated as GameBean
+    * Configuration class must be annotated as `@Configuration`
+    * Configuration class may contain annotations `@ComponentScan(String[])` to provide packages with GameBean classes, `@Components(Class[])` to provide specific GameBean classes and methods annotated as GameBean
 
 ### Examples of DI usage
 Start using DI container with creating configuration class:
