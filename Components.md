@@ -1,4 +1,4 @@
-Here you can find framework components explanation for version 0.1.3
+Here you can find framework components explanation
 
 ## BasicComponentManager
 Component manager stores all core systems of Progressive: Game, DIContainer, Logger, ProxyCreator
