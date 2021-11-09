@@ -1,5 +1,8 @@
 Here you can find framework components explanation for version 0.1.3
 
+## BasicComponentManager
+Component manager stores all core systems of Progressive: Game, DIContainer, Logger, ProxyCreator
+
 ## GameInitializer 
 [`GameInitializer`](https://github.com/CrissNamon/progressive/blob/main/src/main/java/ru/danilarassokhin/progressive/basic/GameInitializer.java)
 initiates core components of framework such as Game IoC and DI
@@ -104,7 +107,7 @@ To load this configuration into DI container use `loadConfiguration`
 ````java
 BasicComponentManager.getDiContainer().loadConfiguration(BasicConfiguration.class);
 ````
-Sometimes DI container can't scan packages for classes you point to with `@ComponentScan`. Then you can use [`@Components`]:
+Sometimes DI container can't scan packages for classes you point to with `@ComponentScan`. Then you can use `@Components`:
 ````java
 @Configuration
 @Components({MyBeanA.class, MyBeanB.class})
