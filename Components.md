@@ -397,7 +397,7 @@ public class EchoSystem implements GameScript {
 ````
 
 #### Script injection
-To get dependencies from parent game object you can use `@FromParent` annotation of script fields. Fields will be injected with game scripts after this script creation. If there is no scripts exist of given type they will be created and attached to parent game object.
+To get dependencies from parent game object you can use `@FromParent` annotation on script fields. Fields will be injected with game scripts after this script creation. If there is no scripts exist of given type they will be created and attached to parent game object.
 ````java
 //Simple Echo script
 //Requires GameItemSystem script
@@ -442,7 +442,7 @@ ___
 ___
 
 ## GameLogger
-`GameLogger` interface represents some abstract game logger. Basic implementation of GameLogger called SimpleGameLogger and uses `System.in` to print messages.
+`GameLogger` interface represents some abstract game logger. Basic implementation of GameLogger called SimpleGameLogger and uses `System.out` to print messages.
 ````java
 //Get current game logger or use SimpleGameLogger
 GameLogger simpleLogger = BasicComponentManager.getGameLogger();
