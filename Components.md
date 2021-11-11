@@ -241,7 +241,7 @@ public class MyClass {
     @Autofill
     private MyService myService;
     
-    //Will inject beans of type MyClassC, MyClassD into constructor parameters
+    //Will inject beans of type MyService, MyServiceB into constructor parameters
     @Autofill
     public MyClass(MyService myServiceA, MyServiceB myServiceB) {}
 }
