@@ -286,6 +286,17 @@ Use `BasicComponentCreator` to create object of any class:
 MyClass myClassObj = BasicComponentCreator.create(MyClass.class);
 ````
 
+### Post creation methods
+If you want to invoke some method after constructor, create methods with no parameters and annotate it with `@Autofill`
+````java
+public class MyClass {
+    @Autofill
+    public void afterCreation() {
+      System.out.println("I've been created!")
+    }
+}
+````
+
 ## StateManager
 ___
 
