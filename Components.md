@@ -290,10 +290,150 @@ MyClass myClassObj = BasicComponentCreator.create(MyClass.class);
 ___
 
 ## GameObject
-___
+`GameObject` is an interface represents game object - abstract container with some scripts. Each game object uses single responsibility principle. For example GameObject called character should contains scripts for character creation and etc.
+Basic implementation of `GameObject` called `BasicGameObject` where every object has it's own unique id.
+#### Game object creation
+````java
+//Create new game object
+GameObject myObj = game.addGameObject();
+//Get object id
+Long myObjId = myObj.getId();
+//Removes object from game and calls dispose() on it
+game.removeGameObject(myObj);
+````
+#### Attaching scripts
+Every script in each game object is unique. It means, that game object may have only one script instance of some type. 
+````java
+//Attach new script of type EchoSystem or get already attached script
+EchoSystem echoSystem = myObj.getGameScript(EchoSystem.class);
+
+GameItem gameItem = diContainer.getBean("simpleGameItem", GameItem.class);
+//Attach new script of type GameItemSystem and use gameItem object in GameItemSystem class constructor
+GameItemSystem itemSystem = myObj.getGameScript(GameItemSystem.class, gameItem);
+
+//Check if script of given type is attached
+bool hasItemSystem = myObj.hasGameScript(GameItemSystem.class);
+//Get all scripts attached to this object
+Set<GameScript> allScripts = myObj.getGameScripts();
+//Detaches script from game object
+myObj.removeGameScript(GameItemSystem.class);
+````
+#### Disposing objects
+Every `GameObject` has `dispose()` method. It contains logic for game object disposing. In `BasicGameObject` it removes all game scripts for given object. `dispose()` will be called automatically on game.removeGameObject(object)
+````java
+//Dispose object manually
+myObj.dispose();
+//Remove object from game and dispose() it
+game.removeGameObject(myObj);
+````
 
 ## GameScript
-___
+[`GameObject`](https://github.com/CrissNamon/progressive/wiki/Components#gameobject) - is a container for `GameScript`. But what is `GameScript`? Game script - module implementing some logic. It can be character system, inventory system or anything else.
+#### Creating game scripts
+Every game script class need to implement `GameScript` interface and must be annotated with `@IsGameScript`
+````java
+//Simple Echo script
+@IsGameScript
+public class EchoSystem implements GameScript {
+
+  //Parent GameObject this script will be attached to
+  private GameObject parent;
+
+  //Subscribe to game global update with GamePublisher and pass update delta time to say method
+  public EchoSystem() {
+    BasicGamePublisher.getInstance().subscribeOn("update", this::say);
+  }
+
+  @Override
+  public GameObject gameObject() {
+    return parent;
+  }
+
+  @Override
+  //Will be injected with parent game object while script instance creation
+  public void setGameObject(GameObject parent) {
+    this.parent = parent;
+  }
+
+  //This will be called on global game update
+  private void say(Object message) {
+    System.out.println(message);
+  }
+}
+````
+#### Script dependencies
+Some script may depend on other scripts.
+You can specify dependencies in `@RequiredGameScript` annotation. This annotation already includes `@IsGameScript`, so you don't need to specify it implicitly. Required scripts will be attached to game object after this script creation.
+````java
+//Simple Echo script
+//Requires GameItemSystem script
+@RequiredGameScript(GameItemSystem.class)
+public class EchoSystem implements GameScript {
+
+  //Parent GameObject this script will be attached to
+  private GameObject parent;
+
+  //Subscribe to game global update with GamePublisher and pass update delta time to say method
+  public EchoSystem() {
+    BasicGamePublisher.getInstance().subscribeOn("update", this::say);
+  }
+
+  @Override
+  public GameObject gameObject() {
+    return parent;
+  }
+
+  @Override
+  //Will be injected with parent game object while script instance creation
+  public void setGameObject(GameObject parent) {
+    this.parent = parent;
+  }
+
+  //This will be called on global game update
+  private void say(Object message) {
+    System.out.println(message);
+  }
+}
+````
+
+#### Script injection
+To get dependencies from parent game object you can use `@FromParent` annotation of script fields. Fields will be injected with game scripts after this script creation. If there is no scripts exist of given type they will be created and attached to parent game object.
+````java
+//Simple Echo script
+//Requires GameItemSystem script
+@RequiredGameScript(GameItemSystem.class)
+public class EchoSystem implements GameScript {
+
+  //Will inject GameItemSystem from parent GameObject
+  @FromParent
+  private GameItemSystem gameItemSystem;
+
+  //Parent GameObject this script will be attached to
+  private GameObject parent;
+
+  //Subscribe to game global update with GamePublisher and pass update delta time to say method
+  public EchoSystem() {
+    BasicGamePublisher.getInstance().subscribeOn("update", this::say);
+  }
+
+  @Override
+  public GameObject gameObject() {
+    return parent;
+  }
+
+  @Override
+  //Will be injected with parent game object while script instance creation
+  public void setGameObject(GameObject parent) {
+    this.parent = parent;
+  }
+
+  //This will be called on global game update
+  private void say(Object message) {
+    System.out.println(message);
+  }
+}
+````
+So, if you need dependent script to use it in other script, you can use `@FromParent` without `@RequiredGameScripts`. If you need dependencies which won't be used in this script, you can use only `@RequiredGameScripts`.
 
 ## Publisher
 ___
@@ -302,7 +442,6 @@ ___
 ___
 
 ## GameLogger
-___
 `GameLogger` interface represents some abstract game logger. Basic implementation of GameLogger called SimpleGameLogger and uses `System.in` to print messages.
 ````java
 //Get current game logger or use SimpleGameLogger
