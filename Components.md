@@ -303,7 +303,7 @@ ___
 ## GameObject
 `GameObject` is an interface represents game object - abstract container with some scripts. Each game object uses single responsibility principle. For example GameObject called character should contains scripts for character creation and etc.
 Basic implementation of `GameObject` called `BasicGameObject` where every object has it's own unique id.
-#### Game object creation
+### Game object creation
 ````java
 //Create new game object
 GameObject myObj = game.addGameObject();
@@ -312,7 +312,7 @@ Long myObjId = myObj.getId();
 //Removes object from game and calls dispose() on it
 game.removeGameObject(myObj);
 ````
-#### Attaching scripts
+### Attaching scripts
 Every script in each game object is unique. It means, that game object may have only one script instance of some type. 
 ````java
 //Attach new script of type EchoSystem or get already attached script
@@ -329,7 +329,7 @@ Set<GameScript> allScripts = myObj.getGameScripts();
 //Detaches script from game object
 myObj.removeGameScript(GameItemSystem.class);
 ````
-#### Disposing objects
+### Disposing objects
 Every `GameObject` has `dispose()` method. It contains logic for game object disposing. In `BasicGameObject` it removes all game scripts for given object. `dispose()` will be called automatically on game.removeGameObject(object)
 ````java
 //Dispose object manually
@@ -340,7 +340,7 @@ game.removeGameObject(myObj);
 
 ## GameScript
 [`GameObject`](https://github.com/CrissNamon/progressive/wiki/Components#gameobject) - is a container for `GameScript`. But what is `GameScript`? Game script - module implementing some logic. It can be character system, inventory system or anything else.
-#### Creating game scripts
+### Creating game scripts
 Every game script class need to implement `GameScript` interface and must be annotated with `@IsGameScript`
 ````java
 //Simple Echo script
@@ -372,7 +372,7 @@ public class EchoSystem implements GameScript {
   }
 }
 ````
-#### Script dependencies
+### Script dependencies
 Some script may depend on other scripts.
 You can specify dependencies in `@RequiredGameScript` annotation. This annotation already includes `@IsGameScript`, so you don't need to specify it implicitly. Required scripts will be attached to game object after this script creation.
 ````java
@@ -407,7 +407,7 @@ public class EchoSystem implements GameScript {
 }
 ````
 
-#### Script injection
+### Script injection
 To get dependencies from parent game object you can use `@FromParent` annotation on script fields. Fields will be injected with game scripts after this script creation. If there is no scripts exist of given type they will be created and attached to parent game object.
 ````java
 //Simple Echo script
@@ -454,6 +454,7 @@ ___
 
 ## GameLogger
 `GameLogger` interface represents some abstract game logger. Basic implementation of GameLogger called SimpleGameLogger and uses `System.out` to print messages.
+### Usage
 ````java
 //Get current game logger or use SimpleGameLogger
 GameLogger simpleLogger = BasicComponentManager.getGameLogger();
@@ -467,6 +468,7 @@ simpleLogger.warning("My warning");
 //Log some error
 simpleLogger.error("My error");
 ````
+### Color constants
 GameLogger interface contains some color code constants:
 ````java
 String RESET = "\033[0m";  // Text Reset
