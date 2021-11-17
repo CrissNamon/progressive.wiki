@@ -339,7 +339,7 @@ game.removeGameObject(myObj);
 ````
 
 ## GameScript
-[`GameObject`](https://github.com/CrissNamon/progressive/wiki/Components#gameobject) - is a container for `GameScript`. But what is `GameScript`? Game script - module implementing some logic. It can be character system, inventory system or anything else.
+[`GameObject`](https://github.com/CrissNamon/progressive/wiki/Components#gameobject) is a container for `GameScript`. But what is `GameScript`? Game script - module implementing some logic. It can be character system, inventory system or anything else.
 ### Creating game scripts
 Every game script class need to implement `GameScript` interface and must be annotated with `@IsGameScript`
 ````java
@@ -450,7 +450,18 @@ So, if you need dependent script to use it in other script, you can use `@FromPa
 ___
 
 ## Proxy classes and objects
+In short, a proxy is a wrapper or agent object that is being called by the client to access the real serving object behind the scenes.
 ___
+### ProxyCreator
+`ProxyCreator` is an interface which defines behavior of proxy creation mechanism in Progressive. It has basic implementation called `BasicProxyCreator` which uses ByteBuddy for proxy creation. ProxyCreator can create both proxy classes and proxy objects from their originals, which can intercept method calls from originals.
+
+#### MethodInterceptor
+`MethodInterceptor` defines interceptor behavior for method interception. It has only one method `intercept`:
+- returns `Object` - result of method call
+- it accepts original method, proxy method, proxy object from which method was called and parameters with which method was called
+
+#### Proxy classes
+`ProxyCreator` can create proxy classes from some basic classes.
 
 ## GameLogger
 `GameLogger` interface represents some abstract game logger. Basic implementation of GameLogger called SimpleGameLogger and uses `System.out` to print messages.
