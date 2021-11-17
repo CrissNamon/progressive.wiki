@@ -27,7 +27,7 @@ GameLogger gameLogger = BasicComponentManager.getGameLogger();
 ## GameInitializer 
 [`GameInitializer`](https://github.com/CrissNamon/progressive/blob/main/src/main/java/ru/danilarassokhin/progressive/basic/GameInitializer.java)
 initiates core components of framework such as Game IoC and DI
-___
+
 - static init(boolean autoScan)
     * initiates `BasicGame`, `BasicDIContainer`
     * if autoScan is true, then tells `BasicDIContainer` to scan all available packages for configuration and game beans
@@ -46,7 +46,7 @@ public class Main {
 
 ## Game IoC
 Game is an IoC container which stores all of your game objects and provides their synchronized work. 
-___
+
 ### Game settings
 * Frame time
     * Interval in ms with which Game will send `update` message to `GlobalPublisher`. Be careful, it's an ideal frame time. In real this time will vary in some limits. For example if you set frame time to 16 ms, in work it will vary from 14 to 20. Your game scripts will also affect this time if they have some complicated logic. So the first rule: do not put complicated logic in update method! It should be used to update just some parameters of game scripts, character movement for example
@@ -98,7 +98,7 @@ game.start();
 
 ## Dependency injection
 DI container is a magic thing that can create objects called "beans" from classes or methods. Created beans will be stored in DI container and you can get them any time by their name or class. You can also use annotations to auto inject beans in some fields or methods when you create some other object, doesn't matter is they are beans or just regular classes.
-___
+
 ### DI container methods
 * getBean(String, Class)
     * Gets bean by it's name and class or throws BeanNotFoundException if bean doesn't exists
@@ -298,7 +298,7 @@ public class MyClass {
 ````
 
 ## StateManager
-___
+Under construction...
 
 ## GameObject
 `GameObject` is an interface represents game object - abstract container with some scripts. Each game object uses single responsibility principle. For example GameObject called character should contains scripts for character creation and etc.
@@ -447,7 +447,7 @@ public class EchoSystem implements GameScript {
 So, if you need dependent script to use it in other script, you can use `@FromParent` without `@RequiredGameScripts`. If you need dependencies which won't be used in this script, you can use only `@RequiredGameScripts`.
 
 ## Publisher
-___
+Under construction...
 
 ## Proxy classes and objects
 In short, a proxy is a wrapper or agent object that is being called by the client to access the real serving object behind the scenes.
@@ -462,6 +462,7 @@ ___
 
 #### Proxy classes
 `ProxyCreator` can create proxy classes from some basic classes.
+Under construction...
 
 ## GameLogger
 `GameLogger` interface represents some abstract game logger. Basic implementation of GameLogger called SimpleGameLogger and uses `System.out` to print messages.
