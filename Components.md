@@ -451,7 +451,7 @@ Under construction...
 
 ## Proxy classes and objects
 In short, a proxy is a wrapper or agent object that is being called by the client to access the real serving object behind the scenes.
-___
+
 ### ProxyCreator
 `ProxyCreator` is an interface which defines behavior of proxy creation mechanism in Progressive. It has basic implementation called `BasicProxyCreator` which uses ByteBuddy for proxy creation. ProxyCreator can create both proxy classes and proxy objects from their originals, which can intercept method calls from originals.
 
