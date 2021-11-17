@@ -323,7 +323,7 @@ GameItem gameItem = diContainer.getBean("simpleGameItem", GameItem.class);
 GameItemSystem itemSystem = myObj.getGameScript(GameItemSystem.class, gameItem);
 
 //Check if script of given type is attached
-bool hasItemSystem = myObj.hasGameScript(GameItemSystem.class);
+boolean hasItemSystem = myObj.hasGameScript(GameItemSystem.class);
 //Get all scripts attached to this object
 Set<GameScript> allScripts = myObj.getGameScripts();
 //Detaches script from game object
