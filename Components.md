@@ -143,6 +143,40 @@ You can create beans from classes and methods with `@GameBean`. This annotation 
 * <p>name - specifies bean name. If not specified, then bean will get method or class name in lower case</p>
 * <p>policy - bean creation policy. Default singleton - create once and always reuse it, object - create bean only on getBean call
 * <p>order - specifies order in which annotated methods in configuration will be executed</p>
+* <p>variant - specifies variant this bean will be used in. Only beans with variant, which equals to variant specified in BasicDIContainer will be loaded. You can create beans for different use cases, build platforms, etc.</p>
+
+#### Bean variants
+You can specify variant in `BasicDIContainer` constructor
+````java
+//Create DI container with default variant
+BasicDIContainer defaultContainer = new BasicDIContainer(GameBean.DEFAULT_VARIANT);
+//Create DI container with Android variant
+BasicDIContainer diContainer = new BasicDIContainer("Android");
+````
+To specify variant in game bean use `variant` parameter
+````java
+public interface ItemVariant {
+  String getVariant();
+}
+
+//Will be load if DI container variant is set to Android
+@GameBean(variant = "Android")
+public class AndroidVariant implements ItemVariant {
+  @Override
+  public String getVariant() {
+    return "Android";
+  }
+}
+
+//Will be load if DI container variant is set to GameBean.DEFAULT_VARIANT
+@GameBean
+public class WindowsVariant implements ItemVariant {
+  @Override
+  public String getVariant() {
+    return "Windows";
+  }
+}
+````
 
 ### Bean creation strategy
 
