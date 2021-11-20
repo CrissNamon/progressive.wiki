@@ -1,7 +1,7 @@
 Here you can find framework components explanation
 
 ## BasicComponentManager
-Component manager stores all core systems of Progressive: Game, DIContainer, Logger, ProxyCreator
+Component manager stores all core systems of Progressive: Game, DIContainer, Logger, ProxyCreator and provides global access to them
 ````java
 //Sets DI container instance to BasicComponentManager
 BasicComponentManager.setDiContainer(myDiContainerObj);
@@ -33,6 +33,15 @@ initiates core components of framework such as Game IoC and DI
     * if autoScan is true, then tells `BasicDIContainer` to scan all available packages for configuration and game beans
 - static init(PackageScanner, PackageLoader, autoScan)
     * same as previous, but scans packages with custom `PackageScanner` and `PackageLoader`
+
+`GameInitializer.init(true)` replaces such code
+````java
+DIContainer diContainer = new BasicDIContainer();
+BasicComponentManager.setDiContainer(diContainer);
+Game game = new BasicGame();
+BasicComponentManager.setGame(game);
+diContainer.init();
+````
 
 ### Usage
 ````java
