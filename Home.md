@@ -10,4 +10,4 @@ Progressive is a simple game framework, which lets you to create real-time or in
 * Component creator will help you to create some components with just one method call
 * Many useful annotations to reduce boilerplate code
 #### Learn more
-See some examples in [example package](https://github.com/CrissNamon/progressive/blob/main/src/main/java/ru/danilarassokhin/example/) or learn about components [here](https://github.com/CrissNamon/progressive/wiki/Components)
+See some examples in [example package](https://github.com/CrissNamon/progressive/blob/main/src/main/java/ru/hiddenproject/example/) or learn about components [here](https://github.com/CrissNamon/progressive/wiki/Components)
