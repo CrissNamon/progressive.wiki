@@ -67,7 +67,7 @@ ___
 ### Game methods
 * addGameObject()
     * Creates new empty `GameObject` and returns it
-* removeGameObjects(GameObject o)
+* removeGameObject(GameObject o)
     * Removes game object from Game and calls dispose() on object
 * start()
     * Starts your game
