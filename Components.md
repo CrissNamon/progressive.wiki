@@ -61,9 +61,6 @@ Game is an IoC container which stores all of your game objects and provides thei
     * Interval in ms with which Game will send `update` message to `GlobalPublisher`. Be careful, it's an ideal frame time. In real this time will vary in some limits. For example if you set frame time to 16 ms, in work it will vary from 14 to 20. Your game scripts will also affect this time if they have some complicated logic. So the first rule: do not put complicated logic in update method! It should be used to update just some parameters of game scripts, character movement for example
 * Static
     * If true, then game won't automatically send `update` message, but you do
-* Frame time type
-    * SEQUENCE means All scripts will be notified in sequence they were subscribed
-    * PARALLEL means GlobalPublisher will try to notify scripts using parallel unordered streams
 * GameObjectClass
     * Class that will be used to create game objects. Can be set only ones
 ___
