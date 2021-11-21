@@ -152,10 +152,12 @@ You can create beans from classes and methods with `@GameBean`. This annotation 
 * <p>variant - specifies variant this bean will be used in. Only beans with variant, which equals to variant specified in BasicDIContainer will be loaded. You can create beans for different use cases, build platforms, etc.</p>
 
 #### Bean variants
-You can specify variant in `BasicDIContainer` constructor
+You can specify variant in `BasicDIContainer` constructor. `@GameBean` has two constants:
+* DEFAULT_VARIANT - default variant used in empty `BasicDIContainer` constructor
+* GLOBAL_VARIANT - default variant used in `@GameBean`. Beans with GLOBAL_VARIANT will be loaded anyway
 ````java
 //Create DI container with default variant
-BasicDIContainer defaultContainer = new BasicDIContainer(GameBean.DEFAULT_VARIANT);
+BasicDIContainer defaultContainer = new BasicDIContainer();
 //Create DI container with Android variant
 BasicDIContainer diContainer = new BasicDIContainer("Android");
 ````
@@ -174,7 +176,7 @@ public class AndroidVariant implements ItemVariant {
   }
 }
 
-//Will be load if DI container variant is set to GameBean.DEFAULT_VARIANT
+//Will be loaded anyway, cause default variant is GameBean.GLOBAL_VARIANT
 @GameBean
 public class WindowsVariant implements ItemVariant {
   @Override
