@@ -371,6 +371,10 @@ Set<GameScript> allScripts = myObj.getGameScripts();
 //Detaches script from game object
 myObj.removeGameScript(GameItemSystem.class);
 ````
+
+### Updating GameObject
+`GameObject` has method called `update`, which invokes `update` on each `GameScript` attached to this object. This method will be called automatically on each `GameObject` after calling `update` in `Game`.
+
 ### Disposing objects
 Every `GameObject` has `dispose()` method. It contains logic for game object disposing. In `BasicGameObject` it removes all game scripts for given object. `dispose()` will be called automatically on game.removeGameObject(object)
 ````java
@@ -382,6 +386,8 @@ game.removeGameObject(myObj);
 
 ## GameScript
 [`GameObject`](https://github.com/CrissNamon/progressive/wiki/Components#gameobject) is a container for `GameScript`. But what is `GameScript`? Game script - module implementing some logic. It can be character system, inventory system or anything else.
+### Updating script
+`GameScript` has method called `update`. This method will be called automatically on each `GameScript` after calling `update` in `GameObject`.
 ### Creating game scripts
 Every game script class need to implement `GameScript` interface and must be annotated with `@IsGameScript`
 ````java
@@ -392,11 +398,6 @@ public class EchoSystem implements GameScript {
   //Parent GameObject this script will be attached to
   private GameObject parent;
 
-  //Subscribe to game global update with GamePublisher and pass update delta time to say method
-  public EchoSystem() {
-    BasicGamePublisher.getInstance().subscribeOn("update", this::say);
-  }
-
   @Override
   public GameObject gameObject() {
     return parent;
@@ -406,6 +407,11 @@ public class EchoSystem implements GameScript {
   //Will be injected with parent game object while script instance creation
   public void setGameObject(GameObject parent) {
     this.parent = parent;
+  }
+
+  @Override
+  public void update(long delta) {
+    say(delta);
   }
 
   //This will be called on global game update
@@ -426,11 +432,6 @@ public class EchoSystem implements GameScript {
   //Parent GameObject this script will be attached to
   private GameObject parent;
 
-  //Subscribe to game global update with GamePublisher and pass update delta time to say method
-  public EchoSystem() {
-    BasicGamePublisher.getInstance().subscribeOn("update", this::say);
-  }
-
   @Override
   public GameObject gameObject() {
     return parent;
@@ -440,6 +441,11 @@ public class EchoSystem implements GameScript {
   //Will be injected with parent game object while script instance creation
   public void setGameObject(GameObject parent) {
     this.parent = parent;
+  }
+
+  @Override
+  public void update(long delta) {
+    say(delta);
   }
 
   //This will be called on global game update
@@ -464,11 +470,6 @@ public class EchoSystem implements GameScript {
   //Parent GameObject this script will be attached to
   private GameObject parent;
 
-  //Subscribe to game global update with GamePublisher and pass update delta time to say method
-  public EchoSystem() {
-    BasicGamePublisher.getInstance().subscribeOn("update", this::say);
-  }
-
   @Override
   public GameObject gameObject() {
     return parent;
@@ -478,6 +479,11 @@ public class EchoSystem implements GameScript {
   //Will be injected with parent game object while script instance creation
   public void setGameObject(GameObject parent) {
     this.parent = parent;
+  }
+
+  @Override
+  public void update(long delta) {
+    say(delta);
   }
 
   //This will be called on global game update
