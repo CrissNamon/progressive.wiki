@@ -65,6 +65,14 @@ Game is an IoC container which stores all of your game objects and provides thei
     * Class that will be used to create game objects. Can be set only ones
 ___
 ### Game methods
+* setPreStart(GameAction)
+    * Sets action which will be called before game start
+* setPostStart(GameAction)
+    * Sets action which will be called after game start and before first update call
+* setPreUpdate(GameAction)
+    * Sets action which will be called before each update call
+* setPostUpdate(GameAction)
+    * Sets action which will be called after each update call
 * addGameObject()
     * Creates new empty `GameObject` and returns it
 * removeGameObject(GameObject o)
@@ -85,7 +93,10 @@ ___
 
 ````java
 //Get game instance
-BasicGame game = BasicGame.getInstance();
+BasicGame game = BasicComponentManager.getGame();
+//or create your own instance...
+game = new BasicGame();
+BasicComponentManager.setGame(game);
 //Set GameObject class
 game.setGameObjectClass(BasicGameObject.class);
 //Set frame time (16 ms ~ 60fps)
