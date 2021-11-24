@@ -76,6 +76,7 @@ ___
     * delta is a time passed since last update in ms. You should make some important things, such as movement, to rely on this time
 * stop()
     * Stops a game
+### Game lifecycle
 <p align="center">
 <img src="https://github.com/CrissNamon/progressive/blob/main/Progressive%20lifecycle.png">
 </p>
@@ -341,6 +342,30 @@ public class MyClass {
 
 ## StateManager
 StateManager contains information about current game state. You can subscribe to state changes to listen your game flow changes.
+
+### Create state manager
+Progressive has basic implementation called `BasicGameStateManager`
+````java
+//Create state manager instance
+BasicGameStateManager stateManager = new BasicGameStateManager();
+````
+You can define state manager in `Game` constructor
+````java
+//Create game instance with state manager
+Game game = new BasicGame(stateManager);
+//Put game instance to component manager for global access
+BasicComponentManager.setGame(game);
+````
+
+### Listen for state changes
+You can add listener for some state with `addListener` method. On state change `GameStateManager` will send message for all listeners with some payload. Available payloads of `BasicGame` you can find at [lifecycle scheme](#gamelifecycle)
+
+````java
+//Subscribe to some state. This will be executed when game will be initialized first time
+//Listener will receive current game instance as payload
+stateManager.<BasicGame>addListener(GameState.INIT, (g) -> BasicComponentManager
+    .getGameLogger().info("GAME INITIATED\n"));
+````
 
 ## GameObject
 `GameObject` is an interface represents game object - abstract container with some scripts. Each game object uses single responsibility principle. For example GameObject called character should contains scripts for character creation and etc.
