@@ -358,7 +358,7 @@ BasicComponentManager.setGame(game);
 ````
 
 ### Listen for state changes
-You can add listener for some state with `addListener` method. On state change `GameStateManager` will send message for all listeners with some payload. Available payloads of `BasicGame` you can find at [lifecycle scheme](#gamelifecycle)
+You can add listener for some state with `addListener` method. On state change `GameStateManager` will send message for all listeners with some payload. Available payloads of `BasicGame` you can find at [lifecycle scheme](#game-lifecycle)
 
 ````java
 //Subscribe to some state. This will be executed when game will be initialized first time
