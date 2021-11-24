@@ -340,7 +340,7 @@ public class MyClass {
 ````
 
 ## StateManager
-Under construction...
+StateManager contains information about current game state. You can subscribe to state changes to listen your game flow changes.
 
 ## GameObject
 `GameObject` is an interface represents game object - abstract container with some scripts. Each game object uses single responsibility principle. For example GameObject called character should contains scripts for character creation and etc.
