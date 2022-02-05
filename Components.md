@@ -103,8 +103,6 @@ game.setGameObjectClass(BasicGameObject.class);
 game.setFrameTime(16);
 //Define is your game is static
 game.setStatic(false);
-//Set frame time
-game.setFrameTimeType(GameFrameTimeType.PARALLEL);
 
 //Add game object and attach some script to it
 GameObject myObject = game.addGameObject();
