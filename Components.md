@@ -349,7 +349,9 @@ public class MyClass {
 }
 ````
 
-## StateManager
+## StateManager (DEPRECATED)
+Deprecated from 0.6.0, use StateMachine instead.
+<br>
 StateManager contains information about current game state. You can subscribe to state changes to listen your game flow changes.
 
 ### Create state manager
