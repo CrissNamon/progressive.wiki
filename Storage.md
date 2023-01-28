@@ -214,6 +214,26 @@ testData1.put("c", new Object());
 criteria.test(testData1); // $0 will be replaced with 2, and "a" will be replaced with 1, result is FALSE
 ```
 
+## Extend SearchCriteria with new operations
+You can add new operations to SearchCriteria easily with `SearchCriteria.addExternalOperation(code, BiFunction<Object, Object, Boolean> predicate)`:
+- `code` is a symbol which will be used in expression. 1 <= code.length <= 3
+- `predicate` is a function to check some predicate between two values
+    * First argument of function is value which will be passed to `Criteria.test(Map)`.
+    * Second argument of function is value which will be passed to `SearchCriteria.createFromExpression(String, Object...)`
+In `StorageTable.search(Criteria)` first argument is an entity field, and second argument is value which will be passed `Criteria` constructor.
+
+### Example
+```java
+// This operation will check if argument (entity's field value) class is equals to query class.
+SearchCriteria.addExternalOperation("^", (arg, query) -> arg.getClass().equals(query));
+
+Map<String, Object> testData = new HashMap<>();
+testData.put("name", "Hello");
+
+Criteria classTypeCriteria = SearchCriteria.createFromExpression("name ^ $0", String.class);
+classTypeCriteria.test(testData); // TRUE
+```
+
 # Storage repositories
 All functional above is low-level. There is a more simple way to interact with storage - `StorageRepository`.
 
@@ -253,6 +273,13 @@ You can mark your repositories as beans with `@Repository` annotation. This anno
 public interface TestRepository extends StorageRepository<Long, TestEntity> {
 
 }
+```
+
+And then:
+```java
+diContainer.loadBean(TestRepository.class); // Can be loaded in runtime
+diContainer.init(); // Can be loaded during initial package scan
+diContainer.scanPackage("my.package", new SimplePackageScanner()); // Can be loaded during some package scan
 ```
 
 ## Select methods
