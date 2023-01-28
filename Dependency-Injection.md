@@ -232,3 +232,90 @@ public class MyClass {
     }
 }
 ````
+
+# BeanScanner
+DIContainer uses different implementations of `BeanScanner` to determine if class should be recognized as a bean.
+
+## Add new BeanScanner
+Create new implementation of `BeanScanner` and define predicate to determine if class should be recognized as a bean.
+Then add it to container with `diContainer.addBeanScanner(beanScanner)`
+
+## Example
+This is example of RepositoryScanner class:
+```java
+public class RepositoryScanner implements BeanScanner {
+
+  @Override
+  public boolean shouldBeLoaded(Class<?> c) {
+    return c.isAnnotationPresent(Repository.class);
+  }
+}
+basicDIContainer.addBeanScanner(new RepositoryScanner());
+```
+
+# BeanFactory
+DI container uses different implementations of `BeanFactory` to:
+
+1) Determine if BeanDefinition should be created
+2) Determine if bean instance should be created
+3) Create BeanDefinition from given class
+
+## Add new BeanFactory
+You can create your own bean factory to process custom annotations and classes.
+
+## Example
+This is example from RepositoryBeanFactory:
+
+```java
+public class RepositoryBeanFactory implements BeanFactory {
+
+  @Override
+  public BeanDefinition createBeanMetaInformationFromClass(Class<?> beanClass) {
+    Repository annotation = ComponentAnnotationProcessor.findAnnotation(
+        beanClass, Repository.class);
+    if (annotation == null) {
+      throw new RuntimeException("No @Repository annotation specified!");
+    }
+    String beanName = annotation.value();
+    if (beanName.isEmpty()) {
+      beanName = beanClass.getSimpleName().toLowerCase();
+    }
+    BeanDefinition beanDefinitionData = new BeanDefinition();
+    beanDefinitionData.setName(beanName);
+    beanDefinitionData.setVariant(GameBean.GLOBAL_VARIANT);
+    beanDefinitionData.setCreationPolicy(GameBeanCreationPolicy.SINGLETON);
+    beanDefinitionData.setRealType(beanClass);
+    beanDefinitionData.setBean(BasicStorage.createRepository(cast(beanClass)));
+    beanDefinitionData.setCreated(true);
+    beanDefinitionData.setReady(true);
+    return beanDefinitionData;
+  }
+
+  // We want to create BeanDefinition from beanClass if it is a repository
+  @Override
+  public boolean isShouldBeProcessed(Class<?> beanClass) {
+    return isStorageRepository(beanClass);
+  }
+
+  // We don't need to create bean instance, cause our repository is an interface
+  // and we already created it's BeanDefinition in createBeanMetaInformationFromClass()
+  @Override
+  public boolean isShouldBeCreated(Class<?> beanClass) {
+    return false;
+  }
+
+  private Class<? extends StorageRepository> cast(Class<?> beanClass) {
+    return (Class<? extends StorageRepository>) beanClass;
+  }
+
+  private boolean isStorageRepository(Class<?> beanClass) {
+    try {
+      cast(beanClass);
+      return true;
+    } catch (ClassCastException e) {
+      return false;
+    }
+  }
+}
+diContainer.addBeanFactory(new RepositoryBeanFactory());
+```
